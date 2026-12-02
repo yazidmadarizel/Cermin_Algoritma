@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cermin Algoritma — Eksplorasi Identitas &amp; Potensi Diri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Library p5.js (sudah mencakup fungsi DOM) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+</head>
+<body>
+  <a href="#studio-utama" class="skip-link">Langsung ke Studio Generatif</a>
+
+  <header class="hero">
+    <div class="container hero-inner">
+ 
+      <h1>Cermin Algoritma</h1>
+      <p class="subtitle">
+        Eksplorasi Identitas &amp; Potensi Diri dalam Seni Generatif. Masukkan parameter
+        refleksi dirimu dan lihat bagaimana algoritma menerjemahkan keunikanmu menjadi
+        potret visual yang tidak pernah sama dengan siapa pun.
+      </p>
+
+    </div>
+  </header>
+
+  <main id="studio-utama" class="container">
+    <!-- BAGIAN 1: STUDIO INTERAKTIF -->
+    <section class="studio-grid" aria-label="Studio Seni Generatif">
+      <!-- Panel Kontrol Input -->
+      <aside class="card control-panel" aria-label="Panel Parameter Diri">
+        <div class="panel-header">
+          <h2>1. Parameter Identitas</h2>
+          <button
+            type="button"
+            id="btn-inspire"
+            class="btn btn-ghost btn-sm"
+            title="Isi contoh refleksi sebagai inspirasi"
+          >
+            Acak Inspirasi
+          </button>
+        </div>
+
+        <form id="identity-form" onsubmit="return false;">
+          <div class="form-group">
+            <label for="input-name">Nama / Inisial</label>
+            <input
+              type="text"
+              id="input-name"
+              maxlength="40"
+              placeholder="Contoh: Yazid"
+              value="Yazid"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="input-strength">Kata Kunci Kekuatan Diri</label>
+            <input
+              type="text"
+              id="input-strength"
+              maxlength="80"
+              placeholder="Contoh: Tangguh, Pembelajar, Empatis"
+              value="Tangguh, Pembelajar, Empatis"
+              autocomplete="off"
+            />
+            <small class="hint">
+              Teks ini di-<em>hash</em> menjadi <em>seed</em> unik pembentuk geometri.
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label for="input-goal">Pencapaian Kecil / Tujuan Hidup</label>
+            <input
+              type="text"
+              id="input-goal"
+              maxlength="100"
+              placeholder="Contoh: Berani mencoba hal baru minggu ini"
+              value="Konsisten belajar sedikit demi sedikit setiap hari"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="input-mood">Palet Warna Emosi (Suasana Hati)</label>
+            <select id="input-mood">
+              <option value="tenang">Tenang &amp; Reflektif (Biru Laut &ndash; Toska)</option>
+              <option value="optimis">Bersemangat &amp; Optimis (Surya &ndash; Koral)</option>
+              <option value="fokus">Fokus &amp; Analitis (Indigo &ndash; Sian)</option>
+              <option value="syukur">Hangat &amp; Bersyukur (Zamrud &ndash; Emas)</option>
+              <option value="tangguh">Tangguh &amp; Berani (Magenta &ndash; Violet)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="input-energy">Tingkat Energi Saat Ini</label>
+              <output id="val-energy" for="input-energy">6 / 10</output>
+            </div>
+            <input
+              type="range"
+              id="input-energy"
+              min="1"
+              max="10"
+              step="1"
+              value="6"
+            />
+            <div class="range-scale" aria-hidden="true">
+              <span>Hening</span>
+              <span>Seimbang</span>
+              <span>Dinamis</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="input-confidence">Tingkat Kepercayaan Diri</label>
+              <output id="val-confidence" for="input-confidence">7 / 10</output>
+            </div>
+            <input
+              type="range"
+              id="input-confidence"
+              min="1"
+              max="10"
+              step="1"
+              value="7"
+            />
+            <div class="range-scale" aria-hidden="true">
+              <span>Bertumbuh</span>
+              <span>Stabil</span>
+              <span>Mantap</span>
+            </div>
+          </div>
+
+          <!-- Fitur Kreativitas: Tombol Apresiasi Diri -->
+          <div class="appreciation-box">
+            <div class="label-row">
+              <span class="appreciation-label">Pertumbuhan Fraktal Apresiasi</span>
+              <span id="appreciation-badge" class="badge">Tahap 1 / 6</span>
+            </div>
+            <p class="hint">
+              Tekan tombol di bawah setiap kali kamu mengakui satu usaha baik yang sudah kamu lakukan hari ini.
+            </p>
+            <div class="btn-row">
+              <button type="button" id="btn-appreciate" class="btn btn-primary">
+                + Apresiasi Diri
+              </button>
+              <button type="button" id="btn-reset-appreciate" class="btn btn-secondary">
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <!-- Opsi Output & Aksesibilitas -->
+          <div class="options-box">
+            <label class="checkbox-label">
+              <input type="checkbox" id="toggle-caption" checked />
+              <span>Sertakan kutipan afirmasi pada hasil PNG</span>
+            </label>
+
+            <div class="btn-row">
+              <button type="button" id="btn-save" class="btn btn-success">
+                Simpan Karya (PNG)
+              </button>
+              <button
+                type="button"
+                id="btn-motion"
+                class="btn btn-ghost"
+                aria-pressed="false"
+              >
+                Jeda Gerakan
+              </button>
+            </div>
+          </div>
+        </form>
+      </aside>
+
+      <!-- Panel Visualisasi Kanvas + Afirmasi Otomatis -->
+      <div class="visual-column">
+        <div class="card canvas-card">
+          <div class="canvas-topbar">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="mono-label">Kanvas Generatif Interaktif &bull; Arahkan kursor untuk resonansi partikel</span>
+          </div>
+
+          <div
+            id="canvas-holder"
+            role="img"
+            aria-label="Visualisasi seni generatif yang mencerminkan kekuatan diri, suasana hati, energi, dan kepercayaan diri pengguna"
+          ></div>
+
+          <!-- Telemetri Matematis (Critical Thinking) -->
+          <div class="telemetry-grid" aria-label="Pemetaan variabel matematis">
+            <div class="metric">
+              <span class="metric-label">DNA Seed</span>
+              <strong id="metric-seed" class="mono">#000000</strong>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Simetri Rotasi</span>
+              <strong id="metric-symmetry" class="mono">8 lipatan</strong>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Kecepatan Noise</span>
+              <strong id="metric-noise" class="mono">0.008 rad</strong>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Cabang Fraktal</span>
+              <strong id="metric-fractal" class="mono">Kedalaman 1</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kotak Afirmasi Otomatis (Communication - Manipulasi DOM) -->
+        <article class="card affirmation-card" aria-live="polite">
+          <div class="affirmation-header">
+            <span class="pill pill-soft">Dialog Internal Positif</span>
+            <span id="affirmation-meta" class="mono-small"></span>
+          </div>
+          <h3 id="affirmation-title">Cerminan Dirimu Hari Ini</h3>
+          <p id="affirmation-text" class="affirmation-body"></p>
+        </article>
+      </div>
+    </section>
+
+ 
+
+
+  </main>
+
+
+
+  <script src="sketch.js"></script>
+</body>
+</html>
